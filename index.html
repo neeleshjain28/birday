@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Bestie</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Custom cursor ===== -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ===== Ambient canvas layers ===== -->
+<canvas id="particleCanvas"></canvas>
+<div class="floating-layer" id="floatingLayer"></div>
+
+<!-- ===== Page load curtain ===== -->
+<div class="curtain" id="curtain">
+  <div class="curtain-content">
+    <div class="crest">✦</div>
+    <p>preparing something golden…</p>
+  </div>
+</div>
+
+<!-- ===== Floating music button ===== -->
+<button class="music-btn" id="musicBtn" aria-label="Play birthday music">
+  <span class="music-ring"></span>
+  <i class="fa-solid fa-music" id="musicIcon"></i>
+</button>
+<audio id="bgMusic" src="music/TERI AAHAT - Official Music Video  Lyrivana.mp3" loop></audio>
+
+<!-- ===== NAV DOT PROGRESS ===== -->
+<nav class="rail" aria-hidden="true">
+  <span class="rail-dot" data-target="hero"></span>
+  <span class="rail-dot" data-target="gallery"></span>
+  <span class="rail-dot" data-target="timeline"></span>
+  <span class="rail-dot" data-target="message"></span>
+</nav>
+
+<!-- ============================================================ -->
+<!-- HERO -->
+<!-- ============================================================ -->
+<section class="hero" id="hero">
+  <div class="hero-glow"></div>
+
+  <div class="eyebrow reveal-up">
+    <span class="eyebrow-line"></span>
+    <span>a royal celebration</span>
+    <span class="eyebrow-line"></span>
+  </div>
+
+  <h1 class="hero-title">
+    <span class="line line-1" data-text="Happy Birthday">Happy Birthday</span>
+    <span class="line line-2" data-text="Dear Mama">Dear Anjali <i class="fa-solid fa-heart beat"></i></span>
+  </h1>
+
+  <div class="portrait-wrap reveal-up" style="--delay:.5s">
+    <div class="portrait-ring"></div>
+    <div class="portrait-ring ring-2"></div>
+    <div class="portrait-frame">
+      <img src="images/a1.jpg" alt="Mama" class="portrait-img" onerror="this.parentElement.classList.add('img-fallback')">
+      <div class="portrait-shine"></div>
+    </div>
+    <div class="portrait-reflection">
+      <img src="images/a3.jpg" alt="" onerror="this.style.display='none'">
+    </div>
+  </div>
+
+  <p class="hero-sub reveal-up" style="--delay:.7s">
+    Thirty years of love, wisdom, and quiet strength — wrapped into one extraordinary woman.
+  </p>
+
+  <div class="hero-actions reveal-up" style="--delay:.9s">
+    <button class="btn btn-gold" id="viewMemoriesBtn">
+      <span>View Memories</span>
+      <i class="fa-solid fa-arrow-down"></i>
+    </button>
+    <button class="btn btn-glass" id="playMusicBtn">
+      <span>Play Music</span>
+      <i class="fa-solid fa-play"></i>
+    </button>
+    <button class="btn btn-outline" id="surpriseBtn">
+      <span>Surprise Me</span>
+      <i class="fa-solid fa-gift"></i>
+    </button>
+  </div>
+
+  <div class="scroll-cue">
+    <span></span>
+    <p>scroll</p>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- GALLERY -->
+<!-- ============================================================ -->
+<section class="gallery-section" id="gallery">
+  <div class="section-head">
+    <span class="section-kicker">chapter one</span>
+    <h2 class="section-title">A Gallery of Golden Moments</h2>
+    <p class="section-desc">Every photograph, a page from the story of a woman who gave everything and asked for nothing.</p>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+    <figure class="gallery-item span-2 tilt">
+      <img src="images/a2.jpg" alt="Mama, memory one" loading="lazy" onerror="this.closest('figure').classList.add('img-fallback')">
+      <div class="gallery-overlay"><i class="fa-solid fa-star"></i></div>
+    </figure>
+    <figure class="gallery-item tilt">
+      <img src="images/a4.jpg" alt="Mama, memory two" loading="lazy" onerror="this.closest('figure').classList.add('img-fallback')">
+      <div class="gallery-overlay"><i class="fa-solid fa-heart"></i></div>
+    </figure>
+    <figure class="gallery-item tilt">
+      <img src="images/a5.jpg" alt="Mama, memory three" loading="lazy" onerror="this.closest('figure').classList.add('img-fallback')">
+      <div class="gallery-overlay"><i class="fa-solid fa-sparkles"></i></div>
+    </figure>
+    <figure class="gallery-item tilt">
+      <img src="images/a6.jpg" alt="Mama, memory four" loading="lazy" onerror="this.closest('figure').classList.add('img-fallback')">
+      <div class="gallery-overlay"><i class="fa-solid fa-crown"></i></div>
+    </figure>
+    <figure class="gallery-item span-2 tilt">
+      <img src="images/a1.jpg" alt="Mama, memory five" loading="lazy" onerror="this.closest('figure').classList.add('img-fallback')">
+      <div class="gallery-overlay"><i class="fa-solid fa-gem"></i></div>
+    </figure>
+    <figure class="gallery-item tilt">
+      <img src="images/a3.jpg" alt="Mama, memory six" loading="lazy" onerror="this.closest('figure').classList.add('img-fallback')">
+      <div class="gallery-overlay"><i class="fa-solid fa-star"></i></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- TIMELINE -->
+<!-- ============================================================ -->
+<section class="timeline-section" id="timeline">
+  <div class="section-head">
+    <span class="section-kicker">chapter two</span>
+    <h2 class="section-title">A Life, Beautifully Lived</h2>
+    <p class="section-desc">Some moments become memories. Others become the reasons we celebrate.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-spine"></div>
+
+    <div class="timeline-item">
+      <div class="timeline-card glass">
+        <span class="timeline-icon"><i class="fa-solid fa-house"></i></span>
+        <h3>Where It All Began</h3>
+        <p>The day i found my heart — the moment bestie became the center of everything good.</p>
+      </div>
+      <span class="timeline-node"></span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-card glass">
+        <span class="timeline-icon"><i class="fa-solid fa-hands-holding-heart"></i></span>
+        <h3>Every Sacrifice, Unspoken</h3>
+        <p>Countless quiet sacrifices, made without ever asking for thanks — the truest form of love.</p>
+      </div>
+      <span class="timeline-node"></span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-card glass">
+        <span class="timeline-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+        <h3>Every Milestone, Cheered</h3>
+        <p>First steps, first days of clg, every big moment — she was always there, cheering the loudest.</p>
+      </div>
+      <span class="timeline-node"></span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-card glass">
+        <span class="timeline-icon"><i class="fa-solid fa-sun"></i></span>
+        <h3>Every Sunrise, A Gift</h3>
+        <p>Today is another chapter in a life that keeps proving how much one person can give.</p>
+      </div>
+      <span class="timeline-node"></span>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-card glass">
+        <span class="timeline-icon"><i class="fa-solid fa-cake-candles"></i></span>
+        <h3>Today, We Celebrate You</h3>
+        <p>Another year older, another year of being the reason our friendship shines. Happy Birthday, Bestie.</p>
+      </div>
+      <span class="timeline-node"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- MESSAGE CARD -->
+<!-- ============================================================ -->
+<section class="message-section" id="message">
+  <div class="message-card glass">
+    <div class="message-border"></div>
+    <span class="message-quote">&ldquo;</span>
+    <h2>Happy Birthday Dear Bestie <i class="fa-solid fa-heart beat"></i></h2>
+    <p>
+      On this special day, I wish you endless happiness, good health, success, and
+      countless beautiful moments.
+    </p>
+    <p>
+      Thank you for your love, support, and guidance.
+    </p>
+    <p>
+      May God bless you with a long and joyful life.
+    </p>
+    <p class="message-signoff">Happy Birthday Once Again!</p>
+    <div class="message-stars">
+      <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
+<footer class="footer">
+  <div class="footer-crest">✦</div>
+  <p>Made with <i class="fa-solid fa-heart beat"></i> by Your Loving honey</p>
+</footer>
+
+<!-- ===== Surprise popup ===== -->
+<div class="popup-overlay" id="popupOverlay">
+  <div class="popup-card glass">
+    <button class="popup-close" id="popupClose" aria-label="Close">&times;</button>
+    <div class="popup-balloons">
+      <span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="popup-icon"><i class="fa-solid fa-cake-candles"></i></div>
+    <h2>Happy Birthday Bestie <i class="fa-solid fa-heart beat"></i></h2>
+    <p>May this new year of your life sparkle just as brightly as you make ours.</p>
+  </div>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
